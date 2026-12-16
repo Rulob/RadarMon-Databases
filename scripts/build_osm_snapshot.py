@@ -22,15 +22,57 @@ from pathlib import Path
 COUNTRIES = {
     "es": {
         "name": "Spain",
-        "pbf_url": "https://download.geofabrik.de/europe/spain-latest.osm.pbf",
+        "pbf_urls": [
+            "https://download.openstreetmap.fr/extracts/europe/spain-latest.osm.pbf",
+            "https://download.geofabrik.de/europe/spain/spain-latest.osm.pbf",
+        ],
         "output_file": "es_osm.json",
     },
     "pt": {
         "name": "Portugal",
-        "pbf_url": "https://download.geofabrik.de/europe/portugal-latest.osm.pbf",
+        "pbf_urls": [
+            "https://download.openstreetmap.fr/extracts/europe/portugal-latest.osm.pbf",
+            "https://download.geofabrik.de/europe/portugal/portugal-latest.osm.pbf",
+        ],
         "output_file": "pt_osm.json",
     },
 }
+
+
+def download_pbf(urls: list[str], dest: Path) -> None:
+    last_err = None
+    for url in urls:
+        try:
+            dest.unlink(missing_ok=True)
+            print(f"Downloading {url} ...", flush=True)
+            run(
+                [
+                    "curl",
+                    "-4",
+                    "-fsSL",
+                    "-H",
+                    "User-Agent: RadarMon-Databases/1.0 (+https://github.com/Rulob/RadarMon-Databases)",
+                    "--connect-timeout",
+                    "20",
+                    "--speed-limit",
+                    "200000",
+                    "--speed-time",
+                    "25",
+                    "--max-time",
+                    "300",
+                    "-w",
+                    "Downloaded %{size_download} bytes in %{time_total}s (%{speed_download} B/s)\n",
+                    "-o",
+                    str(dest),
+                    url,
+                ]
+            )
+            if dest.exists() and dest.stat().st_size > 1_000_000:
+                return
+        except Exception as e:
+            print(f"Mirror failed ({url}): {e}", flush=True)
+            last_err = e
+    raise RuntimeError(f"All PBF mirrors failed: {last_err}")
 
 
 def run(cmd: list[str]) -> None:
@@ -97,7 +139,7 @@ def build_country(code: str, cfg: dict, out_dir: Path) -> dict:
         rel_nodes_xml = tmp_path / f"{code}_rel_nodes.osm"
 
         print(f"\n=== Processing {cfg['name']} ({code.upper()}) ===", flush=True)
-        run(["curl", "-fsSL", "--retry", "3", "--retry-delay", "5", "-o", str(pbf_file), cfg["pbf_url"]])
+        download_pbf(cfg["pbf_urls"], pbf_file)
 
         # Pass 1: fast multithreaded C++ tag filter without pulling road way geometries
         run(
