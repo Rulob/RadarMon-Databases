@@ -171,19 +171,23 @@ def build_country(code: str, cfg: dict, out_dir: Path) -> dict:
 
         if needed_ids:
             ids_file.write_text("\n".join(f"n{nid}" for nid in needed_ids) + "\n", encoding="utf-8")
-            # Pass 2: fetch coordinates for direct relation member nodes only
-            run(
-                [
-                    "osmium",
-                    "getid",
-                    "--overwrite",
-                    str(pbf_file),
-                    "-i",
-                    str(ids_file),
-                    "-o",
-                    str(rel_nodes_xml),
-                ]
-            )
+            # Pass 2: fetch coordinates for direct relation member nodes only.
+            # osmium getid returns exit code 1 when some cross-border IDs aren't in the country PBF,
+            # while still writing all found nodes cleanly; exit code >= 2 is a real error.
+            cmd = [
+                "osmium",
+                "getid",
+                "--overwrite",
+                str(pbf_file),
+                "-i",
+                str(ids_file),
+                "-o",
+                str(rel_nodes_xml),
+            ]
+            print(f"+ {' '.join(cmd)}", flush=True)
+            proc = subprocess.run(cmd)
+            if proc.returncode not in (0, 1) or not rel_nodes_xml.exists():
+                raise RuntimeError(f"osmium getid failed with exit code {proc.returncode}")
             extra_nodes, _ = parse_osm_xml(rel_nodes_xml)
             for nid, nobj in extra_nodes.items():
                 nodes.setdefault(nid, nobj)
