@@ -2,15 +2,14 @@ name: Update Spain & Portugal OSM Speed Camera Snapshots
 
 on:
   schedule:
-    # Run daily at 04:00 UTC (shortly after Geofabrik's nightly Europe extracts)
-    - cron: '0 4 * * *'
+    # Run weekly on Sunday at 04:00 UTC
+    - cron: '0 4 * * 0'
   workflow_dispatch:
   push:
     branches:
       - main
     paths:
       - 'scripts/**'
-      - '.github/workflows/update-osm-cameras.yml'
 
 permissions:
   contents: write

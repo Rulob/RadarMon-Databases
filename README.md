@@ -1,10 +1,10 @@
 # RadarMon-Databases
 
-Automated daily OpenStreetMap speed camera snapshots for **Spain** and **Portugal**, built for [RadarMon](https://github.com/Rulob/RadarMon).
+Automated weekly OpenStreetMap speed camera snapshots for **Spain** and **Portugal**, built for [RadarMon](https://github.com/Rulob/RadarMon).
 
 ## Published Feeds
 
-Updated automatically every day at **04:00 UTC** via GitHub Actions from [Geofabrik](https://download.geofabrik.de/europe.html) OpenStreetMap extracts (`osmium-tool`):
+Updated automatically every **Sunday at 04:00 UTC** via GitHub Actions from OpenStreetMap country extracts (`osmium-tool`):
 
 - **Spain**: `https://raw.githubusercontent.com/Rulob/RadarMon-Databases/main/data/es_osm.json`
 - **Portugal**: `https://raw.githubusercontent.com/Rulob/RadarMon-Databases/main/data/pt_osm.json`
