@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+*.pbf
+*.osm
+.DS_Store
