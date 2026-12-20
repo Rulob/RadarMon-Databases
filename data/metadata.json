@@ -1,22 +1,22 @@
 {
-  "updated_utc": "2026-12-16T15:56:28Z",
+  "updated_utc": "2026-12-20T09:50:32Z",
   "attribution": "Data \u00a9 OpenStreetMap contributors (ODbL 1.0), extracts via Geofabrik GmbH",
   "datasets": [
     {
       "country": "ES",
       "file": "es_osm.json",
-      "nodes": 7590,
-      "relations": 2646,
-      "size_bytes": 1496869,
-      "generated": "2026-12-16T15:55:47Z"
+      "nodes": 7648,
+      "relations": 2667,
+      "size_bytes": 1507661,
+      "generated": "2026-12-20T09:50:07Z"
     },
     {
       "country": "PT",
       "file": "pt_osm.json",
       "nodes": 859,
       "relations": 291,
-      "size_bytes": 168603,
-      "generated": "2026-12-16T15:56:28Z"
+      "size_bytes": 168600,
+      "generated": "2026-12-20T09:50:32Z"
     }
   ]
 }
