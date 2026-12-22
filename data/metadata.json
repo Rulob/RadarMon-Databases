@@ -1,22 +1,33 @@
 {
-  "updated_utc": "2026-12-20T09:50:32Z",
-  "attribution": "Data \u00a9 OpenStreetMap contributors (ODbL 1.0), extracts via Geofabrik GmbH",
+  "updated_utc": "2026-12-22T06:54:53Z",
+  "attribution": "OSM Data \u00a9 OpenStreetMap contributors (ODbL 1.0); Municipal Foto-Rojo feeds \u00a9 respective Spanish Ayuntamientos (CC BY 4.0)",
   "datasets": [
     {
       "country": "ES",
       "file": "es_osm.json",
-      "nodes": 7648,
+      "nodes": 7912,
       "relations": 2667,
-      "size_bytes": 1507661,
-      "generated": "2026-12-20T09:50:07Z"
+      "size_bytes": 1616092,
+      "generated": "2026-12-22T06:54:21Z"
     },
     {
       "country": "PT",
       "file": "pt_osm.json",
       "nodes": 859,
       "relations": 291,
-      "size_bytes": 168600,
-      "generated": "2026-12-20T09:50:32Z"
+      "size_bytes": 168603,
+      "generated": "2026-12-22T06:54:49Z"
+    },
+    {
+      "country": "ES",
+      "file": "es_municipal.geojson",
+      "features": 46,
+      "sources": [
+        "madrid_opendata",
+        "malaga_opendata"
+      ],
+      "size_bytes": 11092,
+      "generated": "2026-12-22T06:54:53Z"
     }
   ]
 }
