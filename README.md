@@ -6,8 +6,9 @@ Automated weekly OpenStreetMap speed camera snapshots for **Spain** and **Portug
 
 Updated automatically every **Sunday at 04:00 UTC** via GitHub Actions from OpenStreetMap country extracts (`osmium-tool`):
 
-- **Spain**: `https://raw.githubusercontent.com/Rulob/RadarMon-Databases/main/data/es_osm.json`
-- **Portugal**: `https://raw.githubusercontent.com/Rulob/RadarMon-Databases/main/data/pt_osm.json`
+- **Spain (OSM)**: `https://raw.githubusercontent.com/Rulob/RadarMon-Databases/main/data/es_osm.json`
+- **Spain (Municipal Foto-Rojo)**: `https://raw.githubusercontent.com/Rulob/RadarMon-Databases/main/data/es_municipal.geojson`
+- **Portugal (OSM)**: `https://raw.githubusercontent.com/Rulob/RadarMon-Databases/main/data/pt_osm.json`
 - **Metadata**: `https://raw.githubusercontent.com/Rulob/RadarMon-Databases/main/data/metadata.json`
 
 ## Included OpenStreetMap Data
